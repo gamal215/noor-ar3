@@ -1390,7 +1390,7 @@ function finishCard() {
 /* ---------- in-picture cards ---------- */
 const $ = id => document.getElementById(id);
 // The volume control (volume.js, volume.css) lives in its own files next to this one, the same in every book.
-document.head.append(Object.assign(document.createElement('script'), { src: new URL('volume.js', document.currentScript.src) }));
+/* single-file build: volume.js is not shipped */
 const kbd = s => h('kbd', '', s);
 // The chapter's sources: every key passed to cite() plus CHAPTER.refs, as full references that link to the source.
 function sources() {
@@ -1669,7 +1669,7 @@ function findWords(things, asks, done, { end = 'q-done', there = 'q-there', hint
   // a clip is its file's address, played through SAY (soundUnlock) and loaded only then; a HEAD request says now
   // when it is missing (no element per clip: those stayed alive after the stop and loaded every file a second time)
   const clip = (name, who) => {
-    const src = `${name}.mp3`;
+    const src = ((name==='intro')?'v3-intro.mp3':'v2-'+name+'.mp3');
     fetch(src, { method: 'HEAD' }).then(r => { if (r.status === 404) console.warn(`findWords: ${who} has no clip at ${src}`); }, () => {});
     return { src, clipName: name };
   };
@@ -2379,7 +2379,7 @@ function beatClip(i, take) {
   if (TIMINGS[BEATS[i].id]?.silent) return null;
   // the clip's length rides on the URL: regenerated narration gets a new address, so a browser cache cannot pair new
   // timings with an old clip
-  const src = `${BEATS[i].id}.mp3?v=${TIMINGS[BEATS[i].id]?.dur ?? ''}`;
+  const src = ((BEATS[i].id==='intro')?'v3-intro.mp3':'v2-'+BEATS[i].id+'.mp3?v='+(TIMINGS[BEATS[i].id]?.dur ?? ''));
   let a = P.nextClip?._src === src ? P.nextClip : null;
   if (!a) {   // a stale preload in that element is abandoned
     a = VOICE.find(x => x !== P.audio);
@@ -2859,7 +2859,7 @@ function progress(f) {
 </script>
 <script>window.TIMINGS = {
  "intro": {
-  "dur": 8.664,
+  "dur": 9.456,
   "marks": {
    "sub": 2.207
   },
@@ -2870,51 +2870,51 @@ function progress(f) {
    ],
    [
     2.207,
-    "\u0623\u062f\u0648\u0627\u062a \u0627\u0644\u0627\u0633\u062a\u0641\u0647\u0627\u0645: \u0645\u064e\u0646\u060c \u0648\u0645\u0627\u060c \u0648\u0647\u0644\u060c \u0648\u0644\u0645\u0627\u0630\u0627."
+    "\u062a\u0639\u0627\u0644\u0649 \u0646\u0639\u0631\u0641 \u0623\u062f\u0648\u0627\u062a \u0627\u0644\u0627\u0633\u062a\u0641\u0647\u0627\u0645: \u0645\u064e\u0646\u060c \u0648\u0645\u0627\u060c \u0648\u0647\u0644\u060c \u0648\u0644\u0645\u0627\u0630\u0627."
    ]
   ]
  },
  "why": {
-  "dur": 13.896,
+  "dur": 14.256,
   "marks": {
-   "q": 5.928,
-   "pick": 10.329
+   "q": 6.446,
+   "pick": 10.662
   },
   "cues": [
    [
     0.1,
-    "\u0644\u0645\u0627 \u0628\u0646\u0633\u0623\u0644 \u062d\u062f \u0633\u0624\u0627\u0644\u060c \u0628\u0646\u062e\u062a\u0627\u0631 \u0627\u0644\u0623\u062f\u0627\u0629 \u0639\u0644\u0649 \u062d\u0633\u0628 \u0627\u0644\u0644\u064a \u0628\u0646\u0633\u0623\u0644 \u0639\u0646\u0647."
+    "\u0644\u0645\u0627 \u0628\u0646\u0633\u0623\u0644 \u062d\u062f \u0639\u0644\u0649 \u062d\u0627\u062c\u0629\u060c \u0628\u0646\u062e\u062a\u0627\u0631 \u0627\u0644\u0623\u062f\u0627\u0629 \u0639\u0644\u0649 \u062d\u0633\u0628 \u0627\u0644\u0644\u064a \u0625\u062d\u0646\u0627 \u0628\u0646\u0633\u0623\u0644 \u0639\u0644\u064a\u0647."
    ],
    [
-    5.928,
-    "\u0644\u0648 \u0627\u0644\u0633\u0624\u0627\u0644 \u0639\u0646 \u0625\u0646\u0633\u0627\u0646\u060c \u0623\u0648 \u0639\u0646 \u062d\u0627\u062c\u0629\u060c \u0623\u0648 \u0639\u0646 \u0633\u0628\u0628\u060c \u0641\u064a\u0647 \u0623\u062f\u0627\u0629 \u0645\u062e\u0635\u0648\u0635\u0629 \u0644\u0643\u0644 \u0648\u0627\u062d\u062f \u0641\u064a\u0647\u0645."
+    6.446,
+    "\u0644\u0648 \u0627\u0644\u0633\u0624\u0627\u0644 \u0639\u0646 \u0625\u0646\u0633\u0627\u0646\u060c \u0623\u0648 \u0639\u0646 \u062d\u0627\u062c\u0629\u060c \u0623\u0648 \u0639\u0646 \u0633\u0628\u0628\u060c \u0643\u0644 \u0648\u0627\u062d\u062f \u0641\u064a\u0647\u0645 \u0644\u064a\u0647 \u0623\u062f\u0627\u0629 \u0628\u062a\u0631\u0648\u062d\u0644\u0647."
    ]
   ]
  },
  "man": {
-  "dur": 10.656,
+  "dur": 12.696,
   "marks": {
    "man": 0.1,
-   "ex1": 4.003,
-   "a1": 5.624
+   "ex1": 5.598,
+   "a1": 7.218
   },
   "cues": [
    [
     0.1,
-    "\u0645\u064e\u0646\u060c \u0628\u0646\u0633\u0623\u0644 \u0628\u064a\u0647\u0627 \u0639\u0646 \u0627\u0644\u0639\u0627\u0642\u0644."
+    "\u0645\u064e\u0646\u060c \u0628\u0646\u0633\u0623\u0644 \u0628\u064a\u0647\u0627 \u0639\u0646 \u0627\u0644\u0639\u0627\u0642\u0644\u060c \u064a\u0639\u0646\u064a \u0639\u0646 \u0625\u0646\u0633\u0627\u0646."
    ],
    [
-    4.003,
+    5.598,
     "\u0645\u064e\u0646 \u0623\u0646\u062a\u061f"
    ],
    [
-    5.624,
-    "\u0627\u0644\u062c\u0648\u0627\u0628 \u0627\u0633\u0645 \u0625\u0646\u0633\u0627\u0646\u060c \u0632\u064a: \u0623\u0646\u0627 \u0623\u062d\u0645\u062f."
+    7.218,
+    "\u0648\u0627\u0644\u062c\u0648\u0627\u0628 \u0628\u064a\u0628\u0642\u0649 \u0627\u0633\u0645 \u0625\u0646\u0633\u0627\u0646\u060c \u0632\u064a: \u0623\u0646\u0627 \u0623\u062d\u0645\u062f."
    ]
   ]
  },
  "ma": {
-  "dur": 10.32,
+  "dur": 11.016,
   "marks": {
    "ma": 0.1,
    "ex2": 4.122,
@@ -2931,16 +2931,16 @@ function progress(f) {
    ],
    [
     5.941,
-    "\u0627\u0644\u062c\u0648\u0627\u0628 \u062d\u0627\u062c\u0629\u060c \u0632\u064a: \u0647\u0630\u0627 \u0643\u062a\u0627\u0628."
+    "\u0648\u0627\u0644\u062c\u0648\u0627\u0628 \u0628\u064a\u0628\u0642\u0649 \u062d\u0627\u062c\u0629\u060c \u0632\u064a: \u0647\u0630\u0627 \u0643\u062a\u0627\u0628."
    ]
   ]
  },
  "hal": {
-  "dur": 11.76,
+  "dur": 11.424,
   "marks": {
    "hal": 0.1,
    "ex3": 4.122,
-   "a3": 6.342
+   "a3": 6.34
   },
   "cues": [
    [
@@ -2952,17 +2952,17 @@ function progress(f) {
     "\u0647\u0644 \u0647\u0630\u0627 \u062d\u0642\u064a\u0628\u0629\u061f"
    ],
    [
-    6.342,
-    "\u0646\u0642\u062f\u0631 \u0646\u0631\u062f: \u0646\u0639\u0645\u060c \u0623\u0648: \u0644\u0627."
+    6.34,
+    "\u0648\u0628\u0646\u0631\u062f \u0628\u0640: \u0646\u0639\u0645\u060c \u0623\u0648: \u0644\u0627."
    ]
   ]
  },
  "lamaza": {
-  "dur": 10.992,
+  "dur": 11.112,
   "marks": {
    "lam": 0.1,
    "ex4": 3.813,
-   "a4": 6.595
+   "a4": 6.593
   },
   "cues": [
    [
@@ -2974,8 +2974,8 @@ function progress(f) {
     "\u0644\u0645\u0627\u0630\u0627 \u062c\u0644\u0633 \u0623\u0645\u062c\u062f \u0635\u0627\u0645\u062a\u064b\u0627\u061f"
    ],
    [
-    6.595,
-    "\u0627\u0644\u062c\u0648\u0627\u0628 \u0628\u064a\u0642\u0648\u0644 \u0627\u0644\u0633\u0628\u0628\u060c \u0645\u0634 \u0627\u0633\u0645 \u0648\u0644\u0627 \u062d\u0627\u062c\u0629."
+    6.593,
+    "\u0648\u0627\u0644\u062c\u0648\u0627\u0628 \u0628\u064a\u0642\u0648\u0644 \u0627\u0644\u0633\u0628\u0628\u060c \u0645\u0634 \u0627\u0633\u0645 \u0648\u0644\u0627 \u062d\u0627\u062c\u0629."
    ]
   ]
  },
@@ -3012,37 +3012,37 @@ function progress(f) {
   ]
  },
  "wrap": {
-  "dur": 14.448,
+  "dur": 14.88,
   "marks": {
-   "w1": 2.008,
-   "w2": 4.136,
-   "w3": 6.556,
-   "w4": 9.452,
-   "end": 11.672
+   "w1": 2.447,
+   "w2": 4.574,
+   "w3": 6.995,
+   "w4": 9.891,
+   "end": 12.111
   },
   "cues": [
    [
-    0.103,
-    "\u0646\u0644\u062e\u0651\u0635."
+    0.1,
+    "\u062e\u0644\u0651\u064a\u0646\u0627 \u0646\u0644\u062e\u0651\u0635."
    ],
    [
-    2.008,
+    2.447,
     "\u0645\u064e\u0646 \u0644\u0644\u0639\u0627\u0642\u0644."
    ],
    [
-    4.136,
+    4.574,
     "\u0645\u0627 \u0644\u063a\u064a\u0631 \u0627\u0644\u0639\u0627\u0642\u0644."
    ],
    [
-    6.556,
+    6.995,
     "\u0647\u0644 \u0644\u0644\u062c\u0648\u0627\u0628 \u0627\u0644\u0644\u064a \u0647\u0648 \u0646\u0639\u0645 \u0623\u0648 \u0644\u0627."
    ],
    [
-    9.452,
+    9.891,
     "\u0644\u0645\u0627\u0630\u0627 \u0644\u0644\u0633\u0628\u0628."
    ],
    [
-    11.672,
+    12.111,
     "\u062f\u0644\u0648\u0642\u062a\u064a \u062c\u0631\u0651\u0628 \u0627\u0644\u062a\u0645\u0627\u0631\u064a\u0646."
    ]
   ]
@@ -3062,7 +3062,7 @@ function progress(f) {
   ]
  },
  "finish": {
-  "dur": 7.728,
+  "dur": 8.064,
   "marks": {},
   "cues": [
    [
@@ -3071,7 +3071,7 @@ function progress(f) {
    ],
    [
     2.337,
-    "\u0634\u0648\u0641 \u0646\u062a\u064a\u062c\u062a\u0643\u060c \u0648\u0627\u0631\u062c\u0639 \u0644\u0623\u064a \u062e\u0637\u0648\u0629 \u062a\u062d\u0628 \u062a\u0633\u0645\u0639\u0647\u0627 \u062a\u0627\u0646\u064a."
+    "\u0628\u0635 \u0639\u0644\u0649 \u0646\u062a\u064a\u062c\u062a\u0643\u060c \u0648\u0627\u0631\u062c\u0639 \u0644\u0623\u064a \u062e\u0637\u0648\u0629 \u062a\u062d\u0628 \u062a\u0633\u0645\u0639\u0647\u0627 \u062a\u0627\u0646\u064a."
    ]
   ]
  }
@@ -3108,7 +3108,9 @@ const pill = (p, str, x, y, t0, { size = 40, fill = INK, bg = '#FFF3D6', stroke 
 /* صورة مطليّة — الرسمة هي نجم الخطوة */
 const RATIO = {"boy": 1.1198, "book": 1.0, "bag": 1.0, "think": 1.0};
 function pic(p, src, x, y, w, t0) {
-  const h = w * (RATIO[src] || 1);
+  let h = w * (RATIO[src] || 1);
+  const cap = POR ? 740 : 540;
+  if (h > cap) { w = cap / (RATIO[src] || 1); h = cap; }
   const g = G(p, { o: 0, scale: .97, x, y });
   mk('image', { href: src, x: -w / 2, y: -h / 2, width: w, height: h, preserveAspectRatio: 'xMidYMid meet' }, g);
   tw(g, { o: 1, scale: 1 }, t0, .55, out);
@@ -3127,7 +3129,7 @@ function bulb(p, x, y, s, t0) { return pic(p, 'think.webp', x, y, 520 * s, t0); 
 /* بطاقة الأداة: كلمة الأداة + السؤال */
 function toolCard(p, t0, word, ask, color) {
   const g = G(p, { o: 0, y: 20 });
-  const x = POR ? 60 : 150, w = POR ? W - 120 : W - 300, y = POR ? 90 : 80, h = POR ? 210 : 175;
+  const x = POR ? 60 : 150, w = POR ? W - 120 : W - 300, y = POR ? 150 : 80, h = POR ? 210 : 175;
   mk('rect', { x, y, width: w, height: h, rx: 34, fill: PAPER, stroke: color, 'stroke-width': 5 }, g);
   T(g, word, { x: x + w - 44, y: y + (POR ? 118 : 108), size: POR ? 92 : 82, fill: color, weight: 700, anchor: 'end' });
   T(g, ask, { x: x + w - 44, y: y + (POR ? 178 : 152), size: POR ? 40 : 34, fill: '#6B7770', weight: 600, anchor: 'end' });
@@ -3139,13 +3141,13 @@ function toolCard(p, t0, word, ask, color) {
 const BEATS = [
   ['intro', 'الدرس الأول', (m, D) => {
     const g = G(scene, { o: 0, y: 20 });
-    T(g, UNIT, { x: W / 2, y: H * (POR ? .16 : .2), size: POR ? 30 : 30, fill: '#6B7770', anchor: 'middle' });
-    T(g, 'أدوات الاستفهام', { x: W / 2, y: H * (POR ? .24 : .32), size: POR ? 84 : 100, weight: 700, anchor: 'middle' });
+    T(g, UNIT, { x: W / 2, y: H * (POR ? .13 : .2), size: POR ? 30 : 30, fill: '#6B7770', anchor: 'middle' });
+    T(g, 'أدوات الاستفهام', { x: W / 2, y: H * (POR ? .20 : .32), size: POR ? 84 : 100, weight: 700, anchor: 'middle' });
     tw(g, { o: 1, y: 0 }, .2, 1.0, out);
     if (POR) {
-      kid(g, W / 2, 620, 1.0, .9);
-      book(g, W / 2 - 230, 1090, .55, 1.3);
-      bag(g, W / 2 + 230, 1090, .55, 1.5);
+      kid(g, W / 2, 730, .85, .9);
+      book(g, W / 2 - 215, 1160, .5, 1.3);
+      bag(g, W / 2 + 215, 1160, .5, 1.5);
     } else {
       kid(g, W / 2 - 280, 520, .78, .9);
       book(g, W / 2 + 120, 520, .62, 1.2);
@@ -3174,9 +3176,9 @@ const BEATS = [
     const p = panel(0);
     toolCard(p, .2, 'مَن', 'للعاقل', GREEN);
     if (POR) {
-      kid(p, W / 2, 630, 1.24, m('man'));
-      pill(p, 'مَن أنت؟', W / 2, 1040, m('ex1'), { size: 46 });
-      pill(p, 'أنا أحمد', W / 2, 1165, m('a1'), { size: 42, bg: '#E8F5EF', stroke: GREEN });
+      kid(p, W / 2, 800, 1.45, m('man'));
+      pill(p, 'مَن أنت؟', W / 2, 1215, m('ex1'), { size: 46 });
+      pill(p, 'أنا أحمد', W / 2, 1330, m('a1'), { size: 42, bg: '#E8F5EF', stroke: GREEN });
     } else {
       kid(p, 560, 600, 1.18, m('man'));
       pill(p, 'مَن أنت؟', 1080, 480, m('ex1'), { size: 46 });
@@ -3188,9 +3190,9 @@ const BEATS = [
     const p = panel(0);
     toolCard(p, .2, 'ما', 'لغير العاقل', GREEN);
     if (POR) {
-      book(p, W / 2, 630, 1.24, m('ma'));
-      pill(p, 'ما هذا؟', W / 2, 1040, m('ex2'), { size: 46 });
-      pill(p, 'هذا كتاب', W / 2, 1165, m('a2'), { size: 42, bg: '#E8F5EF', stroke: GREEN });
+      book(p, W / 2, 800, 1.45, m('ma'));
+      pill(p, 'ما هذا؟', W / 2, 1215, m('ex2'), { size: 46 });
+      pill(p, 'هذا كتاب', W / 2, 1330, m('a2'), { size: 42, bg: '#E8F5EF', stroke: GREEN });
     } else {
       book(p, 560, 600, 1.18, m('ma'));
       pill(p, 'ما هذا؟', 1080, 480, m('ex2'), { size: 46 });
@@ -3202,10 +3204,10 @@ const BEATS = [
     const p = panel(0);
     toolCard(p, .2, 'هل', 'جوابها نعم أو لا', GREEN);
     if (POR) {
-      bag(p, W / 2, 630, 1.22, m('hal'));
-      pill(p, 'هل هذا حقيبة؟', W / 2, 1030, m('ex3'), { size: 44 });
-      pill(p, 'نعم، هذا حقيبة', W / 2 - 200, 1160, m('a3'), { size: 32, bg: '#E8F5EF', stroke: GREEN });
-      pill(p, 'لا، هذا كتاب', W / 2 + 210, 1160, m('a3') + .4, { size: 32, bg: '#FBEDE7', stroke: CLAY });
+      bag(p, W / 2, 800, 1.45, m('hal'));
+      pill(p, 'هل هذا حقيبة؟', W / 2, 1210, m('ex3'), { size: 44 });
+      pill(p, 'نعم، هذا حقيبة', W / 2 - 200, 1325, m('a3'), { size: 32, bg: '#E8F5EF', stroke: GREEN });
+      pill(p, 'لا، هذا كتاب', W / 2 + 210, 1325, m('a3') + .4, { size: 32, bg: '#FBEDE7', stroke: CLAY });
     } else {
       bag(p, 560, 600, 1.18, m('hal'));
       pill(p, 'هل هذا حقيبة؟', 1080, 470, m('ex3'), { size: 44 });
@@ -3218,9 +3220,9 @@ const BEATS = [
     const p = panel(0);
     toolCard(p, .2, 'لماذا', 'للسبب', GREEN);
     if (POR) {
-      bulb(p, W / 2, 630, 1.22, m('lam'));
-      pill(p, 'لماذا جلس أمجد صامتًا؟', W / 2, 1040, m('ex4'), { size: 40 });
-      pill(p, 'الجواب: السبب', W / 2, 1165, m('a4'), { size: 42, bg: '#FFF3D6', stroke: GOLD });
+      bulb(p, W / 2, 800, 1.45, m('lam'));
+      pill(p, 'لماذا جلس أمجد صامتًا؟', W / 2, 1215, m('ex4'), { size: 40 });
+      pill(p, 'الجواب: السبب', W / 2, 1330, m('a4'), { size: 42, bg: '#FFF3D6', stroke: GOLD });
     } else {
       bulb(p, 560, 600, 1.18, m('lam'));
       pill(p, 'لماذا جلس أمجد صامتًا؟', 1080, 480, m('ex4'), { size: 40 });
