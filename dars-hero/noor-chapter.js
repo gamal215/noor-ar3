@@ -62,12 +62,12 @@ function quoteCard(p, t0, label, lines, color, y) {
 /* اختيار البطل: أربع صور، كل اختيار صح */
 const heroPick = (opts) => (body, api) => {
   const row = h('div', 'opts');
-  row.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:stretch';
+  row.style.cssText = 'display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:stretch';
   const bs = opts.map((o) => {
     const img = h('img');
     img.src = (window.IMGS && window.IMGS[o.src]) || o.src;
     img.alt = '';
-    img.style.cssText = 'width:100%;height:110px;object-fit:cover;border-radius:10px;display:block';
+    img.style.cssText = 'width:100%;height:150px;object-fit:cover;border-radius:10px;display:block';
     const b = h('button', 'opt', [img, rich([o.label], 24)]);
     b.style.cssText = 'display:flex;flex-direction:column;gap:4px;align-items:center;width:44%;padding:6px;height:auto';
     b.onclick = () => {
@@ -205,10 +205,7 @@ const BEATS = [
     build: choice([['فَنَاء'], ['فَنَّ'], ['فَنَان']], 0, 'أَفْنِيَة جمع، ومفردها فَنَاء.', [null, 'فَنَّ فعل، مش اسم.', 'فَنَان مش مفرد أفنية.']),
   }], done) }],
 
-  ['hero', 'بطلك', (m) => {
-    const p = panel(0);
-    txt(p, 'اختار صورة', W / 2, POR ? 90 : 70, .1, { size: POR ? 34 : 28, fill: '#B3AB97' });
-  }, { ask: done => quiz(SCREEN, [{
+  ['hero', 'بطلك', () => { panel(0); }, { ask: done => quiz(SCREEN, [{
     id: 'hs-hero',
     prompt: ['اختار اللي تشوفه بطل في حياتك'],
     build: heroPick([
