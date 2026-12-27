@@ -218,6 +218,12 @@ const LANGUAGE = (document.documentElement.lang || 'en').toLowerCase().split('-'
 const RTL_LANGUAGES = ['ar', 'he', 'fa', 'ur'];   // contents.js and new_book.py have the same list
 if (!document.documentElement.dir && RTL_LANGUAGES.includes(LANGUAGE)) document.documentElement.dir = 'rtl';
 const pluralRules = {};
+// Egyptian school books print Arabic-Indic digits (١٢٣), so an Arabic interface shows them everywhere a number is
+// printed; every other language keeps 0-9. Typed answers still accept both (rat()).
+const ARABIC_DIGITS = LANGUAGE === 'ar';
+const ARABIC_DIGIT_MAP = '٠١٢٣٤٥٦٧٨٩';
+const digits = s => ARABIC_DIGITS ? String(s).replace(/[0-9]/g, d => ARABIC_DIGIT_MAP[+d]) : String(s);
+
 // Interface text in LANGUAGE: translate('chapterNumber', { n: 3 }) → 'Chapter 3'. Chapters may use it too, e.g. for practice labels.
 // contents.js has its own copy for the contents page: keep the two in step.
 function translate(key, vars = {}) {
@@ -227,7 +233,7 @@ function translate(key, vars = {}) {
     try { pluralRules[language] ??= new Intl.PluralRules(language); } catch { pluralRules[language] = new Intl.PluralRules('en'); }
     text = text[pluralRules[language].select(vars.n)] ?? text.other;
   }
-  return text.replace(/\{(\w+)\}/g, (placeholder, name) => name in vars ? vars[name] : placeholder);
+  return digits(text.replace(/\{(\w+)\}/g, (placeholder, name) => name in vars ? vars[name] : placeholder));
 }
 const DECIMAL_SIGN = translate('decimalSign');   // shown by num() and accepted by answer boxes
 const isLatinLetter = key => /^[a-z]$/i.test(key);
@@ -913,7 +919,7 @@ const scene = document.getElementById('scene');
 const S = {};
 const AXIS = { o: SW / 2, u: 120 };             // number line: x of 0, pixels per unit; a chapter may change it
 const X = v => AXIS.o + AXIS.u * v, Y0 = 610;
-const num = v => (v < 0 ? '−' : '') + String(Math.abs(v)).replace('.', DECIMAL_SIGN);
+const num = v => digits((v < 0 ? '−' : '') + String(Math.abs(v)).replace('.', DECIMAL_SIGN));
 function reset() {
   scene.replaceChildren();
   for (const k in S) delete S[k];
@@ -1131,7 +1137,7 @@ const keyAct = (el, fn) => el.addEventListener('keydown', e => { if (e.key === '
 const choice = (opts, right, yes, no, onRight) => (body, api) => {
   const row = h('div', 'opts');
   const bs = opts.map((o, i) => {
-    const b = h('button', 'opt', [kbd(String(i + 1)), rich(o, 32)]);
+    const b = h('button', 'opt', [kbd(digits(i + 1)), rich(o, 32)]);
     b.onclick = () => {
       if (i === right) { b.classList.add('good'); onRight?.(); api.grade(true, yes); }
       else { b.classList.add('bad'); b.disabled = true; api.grade(false, no[i]); }
@@ -2188,7 +2194,7 @@ function ui() {
   fr.classList.toggle('is-playing', P.playing && !P.done && !P.waiting);
   fr.classList.toggle('held', P.started && (!P.playing || P.done));   // paused or ended: full screen keeps the controls
   fr.classList.toggle('paused', P.started && !P.playing && !P.waiting && !P.done && !BEATS[P.i].ask);
-  const step = `${P.i + 1} / ${BEATS.length}   ${BEATS[P.i].title}`;
+  const step = `${digits(P.i + 1)} / ${digits(BEATS.length)}   ${BEATS[P.i].title}`;
   if (step !== stepText) {
     stepText = step; $('stepName').textContent = step;
     segs.forEach((f, k) => k === P.i ? f.parentNode.setAttribute('aria-current', 'step') : f.parentNode.removeAttribute('aria-current'));
