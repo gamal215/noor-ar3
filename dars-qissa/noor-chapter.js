@@ -171,16 +171,16 @@ const BEATS = [
     const p = panel(0);
     txt(p, 'دلوقتي دورك: احكي الحكاية', W / 2, POR ? 150 : 110, .1, { size: POR ? 42 : 36, weight: 700, fill: TEAL });
     if (POR) {
-      storyRow(p, 'img/q1.webp', 'البِداية', 430, m('c'), GREEN);
-      storyRow(p, 'img/q2.webp', 'الأحداث', 830, m('d'), CLAY);
-      storyRow(p, 'img/q3.webp', 'النِّهاية', 1230, m('e'), GOLD);
+      storyRow(p, 'img/q1.webp', 'البِداية', 430, .35, GREEN);
+      storyRow(p, 'img/q2.webp', 'الأحداث', 830, .55, CLAY);
+      storyRow(p, 'img/q3.webp', 'النِّهاية', 1230, .75, GOLD);
     } else {
       const xs = [340, 800, 1260];
       const srcs = ['img/q1.webp', 'img/q2.webp', 'img/q3.webp'];
       const lb = ['البِداية', 'الأحداث', 'النِّهاية'];
       const cl = [GREEN, CLAY, GOLD];
       const mk2 = [m('c'), m('d'), m('e')];
-      srcs.forEach((src, i) => storyRow(p, src, lb[i], 430, mk2[i], cl[i], xs[i]));
+      srcs.forEach((src, i) => storyRow(p, src, lb[i], 430, .35 + i * .2, cl[i], xs[i]));
     }
   }],
 
