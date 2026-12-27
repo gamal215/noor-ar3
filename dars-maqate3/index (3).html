@@ -704,7 +704,7 @@ document.body.insertAdjacentHTML('afterbegin', `<div id="frame">
     <div class="segs" id="segs"></div>
     <div class="step" id="stepName"></div>
     <button class="icon txt" id="bHelp" aria-label="${translate('helpLabel')}" title="${translate('helpLabel')}">?</button>
-    <button class="icon txt speed" id="bSpeed" aria-label="${translate('speedLabel')} 1×" title="${translate('speedLabel')}">1×</button>
+    <button class="icon txt speed" id="bSpeed" aria-label="${translate('speedLabel')} 1×" title="${translate('speedLabel')}">${digits(1)}×</button>
     <button class="icon cc" id="bCC" aria-pressed="false" aria-label="${translate('captionsLabel')}" title="${translate('captionsLabel')}">CC</button>
     <button class="icon" id="bFull" aria-label="${translate('fullScreenLabel')}">
       <svg viewBox="0 0 18 18"><path d="M1 1h6v2H3v4H1zM11 1h6v6h-2V3h-4zM1 11h2v4h4v2H1zM15 11h2v6h-6v-2h4z"/></svg>
@@ -2406,7 +2406,7 @@ function beatClip(i, take) {
 const SPEEDS = [.75, 1, 1.25, 1.5];
 function setSpeed(r) {
   P.rate = r;
-  $('bSpeed').textContent = r + '×';
+  $('bSpeed').textContent = digits(r) + '×';
   $('bSpeed').setAttribute('aria-label', `${translate('speedLabel')} ${num(r)}×`);   // the label hides the text: a screen reader hears the speed here
   if (P.audio) P.audio.playbackRate = r;
   try { localStorage.setItem('speed', String(r)); } catch {}
