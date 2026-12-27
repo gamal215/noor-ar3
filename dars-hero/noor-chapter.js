@@ -67,9 +67,9 @@ const heroPick = (opts) => (body, api) => {
     const img = h('img');
     img.src = (window.IMGS && window.IMGS[o.src]) || o.src;
     img.alt = '';
-    img.style.cssText = 'width:100%;height:auto;border-radius:12px;display:block';
+    img.style.cssText = 'width:100%;height:110px;object-fit:cover;border-radius:10px;display:block';
     const b = h('button', 'opt', [img, rich([o.label], 24)]);
-    b.style.cssText = 'display:flex;flex-direction:column;gap:6px;align-items:center;width:44%;padding:8px;height:auto';
+    b.style.cssText = 'display:flex;flex-direction:column;gap:4px;align-items:center;width:44%;padding:6px;height:auto';
     b.onclick = () => {
       b.classList.add('good');
       api.grade(true, 'اختيار جميل. أي حد بيساعد الناس وله دور في حياتنا، ده بطل.');
@@ -207,12 +207,7 @@ const BEATS = [
 
   ['hero', 'بطلك', (m) => {
     const p = panel(0);
-    txt(p, 'مين البطل الخفي في حياتك؟', W / 2, POR ? 190 : 130, .1, { size: POR ? 46 : 40, weight: 700, fill: TEAL });
-    if (POR) {
-      txt(p, 'اختار صورة، أو قول اسمه', W / 2, 300, m('b'), { size: 34, fill: '#6B7770' });
-    } else {
-      txt(p, 'اختار صورة، أو قول اسمه', W / 2, 220, m('b'), { size: 30, fill: '#6B7770' });
-    }
+    txt(p, 'اختار صورة', W / 2, POR ? 90 : 70, .1, { size: POR ? 34 : 28, fill: '#B3AB97' });
   }, { ask: done => quiz(SCREEN, [{
     id: 'hs-hero',
     prompt: ['اختار اللي تشوفه بطل في حياتك'],
