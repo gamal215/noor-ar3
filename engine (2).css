@@ -1,5 +1,5 @@
-@import url(volume.css);
-@import url(book.css);   /* this book's own settings and overrides (not shared), before the rules below */
+@import url("volume%20(2).css");
+@import url("book%20(2).css");   /* this book's own settings and overrides (not shared), before the rules below */
 /* The palette. lib/book.css may redefine any of it in its own ':root' (this one has no specificity), e.g. a light board
    with dark ink: the stage, COL in engine.js, the cards and the player bar all follow. Colours are #rrggbb. The last
    lines are shades between those colours, written out so the dark board stays exact: a palette of its own sets them too
